@@ -59,25 +59,29 @@ function boot(){
 
 /* ---------- header ---------- */
 const PAGES = [
-  ["home","Orientation"],["personnel","Personnel Files"],["canonline","Canon Line"],["bloodlines","Bloodlines"],
+  ["home","Orientation"],["chronicles","The Chronicles"],["personnel","Personnel Files"],["canonline","Canon Line"],["bloodlines","Bloodlines"],
   ["incidents","Incident Reports"],["anomalies","Anomaly Desk"],["atlas","Omniversal Atlas"],["realm","Realm Division"],["nihilista","The Benefactor"]
 ];
 function renderHeader(){
   $("#visitor").innerHTML = `VISITOR: <b>${esc(state.name||"—")}</b><br>FILE ${caseNo(state.name||"x")} · <span class="clr ${state.omega?"omega":""}">CLEARANCE ${state.omega?"Ω OMEGA":"LEVEL 1"}</span>`;
+  $("#tabs").dataset.visitor = `VISITOR: ${state.name||"—"} · ${state.omega?"Ω OMEGA":"CLEARANCE 1"}`;
   $("#tabs").innerHTML = PAGES.map(([k,l]) => `<button data-p="${k}">${l}</button>`).join("");
-  $("#tabs").onclick = e => { const b=e.target.closest("button"); if(b) location.hash = b.dataset.p; };
+  $("#tabs").onclick = e => { const b=e.target.closest("button"); if(b){ location.hash = b.dataset.p; setMenu(false); } };
+  $("#menuBtn").onclick = () => setMenu(!document.body.classList.contains("menu-open"));
 }
+function setMenu(open){ document.body.classList.toggle("menu-open", open); $("#menuBtn").setAttribute("aria-expanded", open); $("#menuBtn").textContent = open ? "✕ CLOSE" : "☰ MENU"; }
 function markTab(p){ document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.p===p)); }
 
 /* ---------- router ---------- */
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)) || "home";
-  const [page, arg] = h.split("/");
+  const parts = h.split("/"); const page = parts[0], arg = parts[1], arg2 = parts[2];
   const fn = VIEWS[page] || VIEWS.home;
   markTab(VIEWS[page] ? page : "home");
   $("#app").onclick = null;
-  $("#app").innerHTML = `<div class="page">${fn(arg)}</div>`;
-  (AFTER[page]||(()=>{}))(arg);
+  setMenu(false);
+  $("#app").innerHTML = `<div class="page">${fn(arg, arg2)}</div>`;
+  (AFTER[page]||(()=>{}))(arg, arg2);
   window.scrollTo(0,0);
   if(arg && (page==="incidents"||page==="anomalies")){ const el=document.getElementById(arg); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.style.outline="3px solid #f2a33a"; setTimeout(()=>el.style.outline="",2200);} }
   if(page==="file" && arg){ openFile(arg); }
@@ -126,6 +130,7 @@ VIEWS.home = () => {
   </div>
   <div class="tiles">
     ${[
+      ["chronicles","The Chronicles","The full story, chapter by chapter: Injustice, Rebirth, the Drago–Reines Saga, the Realm."],
       ["personnel","Personnel Files","Every hero, villain, heir and variant on record."],
       ["canonline","The Canon Line","From Creation to Diamond X, with the Realm branch alongside."],
       ["bloodlines","Bloodlines","The Drago dynasty and the Reines redemption line."],
@@ -134,11 +139,12 @@ VIEWS.home = () => {
       ["atlas","Omniversal Atlas","Layers of reality, numbered Omniverses, artifacts, terms."],
       ["realm","Realm Division","Overworld 7921 and 101526. The Emperor who survived."],
       ["nihilista","The Benefactor","The Princess who holds everything together."]
-    ].map(([k,t,d],i)=>`<button class="tile" onclick="location.hash='${k}'"><span class="num">0${i+1}</span><h3>${t}</h3><p>${d}</p></button>`).join("")}
+    ].map(([k,t,d],i)=>`<button class="tile" onclick="location.hash='${k}'"><span class="num">${String(i+1).padStart(2,"0")}</span><h3>${t}</h3><p>${d}</p></button>`).join("")}
   </div>
   <div class="rule"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <button class="btn" id="randFile">PULL A RANDOM FILE</button>
+    ${continueBtn()}
+    <button class="btn ${store.get("last",null)?"ghost":""}" id="randFile">PULL A RANDOM FILE</button>
     <button class="btn ghost" onclick="document.getElementById('termBtn').click()">OPEN TERMINAL</button>
   </div>`;
 };
@@ -225,7 +231,7 @@ function openFile(id){
       <span style="font-size:12px;color:var(--ink2)">Nothing lost. Nothing forgotten.</span>
     </div>
   </div>`;
-  m.classList.add("show");
+  m.classList.add("show"); document.body.classList.add("noscroll"); m.scrollTop = 0;
   m.onclick = e => {
     if(e.target === m || e.target.classList.contains("x")) return closeModal();
     const r = e.target.closest("[data-ref]"); if(r) return openRef(r.dataset.ref);
@@ -237,8 +243,8 @@ function openFile(id){
     }
   };
 }
-function closeModal(){ $("#modal").classList.remove("show"); $("#modal").innerHTML=""; }
-document.addEventListener("keydown", e => { if(e.key==="Escape"){ closeModal(); $("#term").classList.remove("show"); } });
+function closeModal(){ $("#modal").classList.remove("show"); $("#modal").innerHTML=""; document.body.classList.remove("noscroll"); }
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ closeModal(); $("#term").classList.remove("show"); document.body.classList.remove("term-open"); setMenu(false); } });
 
 /* Canon Line */
 VIEWS.canonline = () => `
@@ -421,11 +427,62 @@ AFTER.nihilista = () => {
       rx.innerHTML = `<div class="meta">TRANSMISSION ${String(state.tx+1).padStart(3,"0")} · STAMPED ${ts.toLocaleTimeString()} (ahead of local time)</div><span id="rxT"></span>`; typeInto($("#rxT"), TRANSMISSIONS[state.tx]); }, state.calm?50:700); };
 };
 
+/* Chronicles */
+const chRead = () => store.get("chread", {});
+function continueBtn(){ const l = store.get("last", null); if(!l) return ""; const v = CHRONICLES.find(c=>c.id===l.v); if(!v) return "";
+  return `<button class="btn" onclick="location.hash='chronicles/${l.v}/${l.n}'">CONTINUE READING · ${esc(v.title)} CH. ${l.n}</button>`; }
+VIEWS.chronicles = (vid, n) => {
+  const vol = CHRONICLES.find(c=>c.id===vid);
+  if(!vol){
+    const read = chRead();
+    return `<h2 class="sec">THE CHRONICLES</h2>
+    <p class="sub">The story of the Megaverse, told in order. Chapter files link straight to the records. Your place is saved on this device.</p>
+    ${continueBtn() ? `<div style="margin-bottom:18px">${continueBtn()}</div>` : ""}
+    <div class="shelf">${CHRONICLES.map(v => { const r=(read[v.id]||[]).length, t=v.chapters.length;
+      return `<button class="book" style="--c:${divColor(v.div)}" onclick="location.hash='chronicles/${v.id}/${Math.min(t, (read[v.id]||[]).length ? Math.max(...read[v.id])+1 : 1)}'">
+        <span class="bvol">${v.vol}</span><span class="btitle">${esc(v.title)}</span><span class="bsub">${esc(v.sub)}</span>
+        <span class="bprog"><i style="width:${Math.round(r/t*100)}%"></i></span><span class="bmeta">${r}/${t} CHAPTERS READ · ${r? "CONTINUE":"BEGIN"} →</span></button>`; }).join("")}</div>`;
+  }
+  const i = Math.max(1, Math.min(vol.chapters.length, parseInt(n)||1)) - 1;
+  const ch = vol.chapters[i];
+  const read = chRead(); read[vol.id] = [...new Set([...(read[vol.id]||[]), i+1])]; store.set("chread", read); store.set("last", {v:vol.id, n:i+1});
+  const done = new Set(read[vol.id]);
+  const fs = store.get("fs", 17);
+  const para = p => /^Archivist's note/i.test(p) ? `<p class="anote">${esc(p)}</p>` : `<p>${esc(p)}</p>`;
+  return `<div class="reader" style="--c:${divColor(vol.div)}">
+    <div class="rtop">
+      <button class="chip" onclick="location.hash='chronicles'">← ALL VOLUMES</button>
+      <select id="chSel" aria-label="Choose chapter">${vol.chapters.map((c,k)=>`<option value="${k+1}" ${k===i?"selected":""}>${done.has(k+1)?"✔ ":""}${k+1}. ${esc(c.t)}</option>`).join("")}</select>
+      <span class="fsz"><button class="chip" data-fs="-1" aria-label="Smaller text">A−</button><button class="chip" data-fs="1" aria-label="Larger text">A+</button></span>
+    </div>
+    <div class="rgrid">
+      <nav class="toc" aria-label="Chapters"><div class="tvol">${vol.vol}<br><b>${esc(vol.title)}</b></div>
+        ${vol.chapters.map((c,k)=>`<a href="#chronicles/${vol.id}/${k+1}" class="${k===i?"on":""} ${done.has(k+1)?"done":""}"><span>${k+1}</span>${esc(c.t)}</a>`).join("")}</nav>
+      <article class="chapter" style="font-size:${fs}px">
+        <div class="cera">${esc(vol.vol)} · CHAPTER ${i+1} OF ${vol.chapters.length} · ${esc(ch.era)}</div>
+        <h2>${esc(ch.t)}</h2>
+        ${ch.body.map(para).join("")}
+        ${ch.refs && ch.refs.length ? `<div class="xref"><span>RELATED RECORDS:</span>${ch.refs.map(r=>{ const f=byId(r), inc=INCIDENTS.find(x=>x.id===r), an=ANOMALIES.find(x=>x.id===r); const l = f?f.name: inc?inc.code+" "+inc.title : an? an.code : r; return `<button data-ref="${r}">${esc(l)}</button>`; }).join("")}</div>` : ""}
+        <div class="pager">
+          ${i>0 ? `<a class="btn ghost" href="#chronicles/${vol.id}/${i}">← ${esc(vol.chapters[i-1].t)}</a>` : `<span></span>`}
+          ${i<vol.chapters.length-1 ? `<a class="btn" href="#chronicles/${vol.id}/${i+2}">${esc(vol.chapters[i+1].t)} →</a>` : (() => { const nx = CHRONICLES[CHRONICLES.indexOf(vol)+1]; return nx ? `<a class="btn" href="#chronicles/${nx.id}/1">BEGIN ${esc(nx.vol)} →</a>` : `<a class="btn" href="#chronicles">END OF THE RECORD</a>`; })()}
+        </div>
+      </article>
+    </div></div>`;
+};
+AFTER.chronicles = (vid) => {
+  const sel = $("#chSel"); if(sel) sel.onchange = e => location.hash = "chronicles/"+vid+"/"+e.target.value;
+  $("#app").onclick = e => {
+    const r=e.target.closest("[data-ref]"); if(r) return openRef(r.dataset.ref);
+    const f=e.target.closest("[data-fs]"); if(f){ const s=Math.max(14,Math.min(24,store.get("fs",17)+ +f.dataset.fs)); store.set("fs",s); $(".chapter").style.fontSize=s+"px"; }
+  };
+};
+
 /* ---------- terminal ---------- */
 const termOut = () => $("#termOut");
 function tprint(html){ termOut().insertAdjacentHTML("beforeend", html+"\n"); termOut().scrollTop = 1e9; }
 const CMDS = {
-  help: () => tprint("COMMANDS:\n  search <words>   find files\n  open <id>        open a file by id\n  random           random file\n  go <page>        home, personnel, canonline, bloodlines, incidents, anomalies, atlas, realm, nihilista\n  transmission     listen for Nihilista\n  flags            list open anomalies\n  whoami           your visitor record\n  motto            recite the motto\n  clear            clear the screen"),
+  help: () => tprint("COMMANDS:\n  search <words>   find files\n  read <volume>    injustice, rebirth, legacy, realm\n  open <id>        open a file by id\n  random           random file\n  go <page>        home, chronicles, personnel, canonline, bloodlines, incidents, anomalies, atlas, realm, nihilista\n  transmission     listen for Nihilista\n  flags            list open anomalies\n  whoami           your visitor record\n  motto            recite the motto\n  clear            clear the screen"),
   search: q => { q=q.toLowerCase(); if(!q) return tprint("USAGE: search <words>");
     const r = FILES.filter(f=>[f.name,f.aka,f.summary,f.faction].join(" ").toLowerCase().includes(q)).slice(0,12);
     tprint(r.length ? r.map(f=>`  <a data-ref="${f.id}">${esc(f.id)}</a> · ${esc(f.name)}`).join("\n") : "NO MATCH. NOTHING LOST, BUT NOTHING FOUND."); },
@@ -436,6 +493,7 @@ const CMDS = {
   flags: () => tprint(ANOMALIES.filter(a=>a.status!=="RESOLVED").map(a=>`  <a data-ref="${a.id}">${a.code}</a> [${a.status}] ${esc(a.title)}`).join("\n")),
   whoami: () => tprint(`VISITOR: ${esc(state.name)}\nFILE: ${caseNo(state.name||"x")}\nCLEARANCE: ${state.omega?"Ω OMEGA":"LEVEL 1"}\nFILES REVIEWED: ${state.reviewed.size}/${FILES.length}`),
   motto: () => tprint("NOTHING LOST. NOTHING FORGOTTEN."),
+  read: v => { const vol = CHRONICLES.find(c=>c.id===v.trim().toLowerCase()) || CHRONICLES[0]; location.hash = "chronicles/"+vol.id+"/1"; tprint("OPENING "+esc(vol.vol+": "+vol.title)+"..."); },
   clear: () => { termOut().innerHTML=""; },
   sudo: () => tprint("NICE TRY. THE ARCHIVE ANSWERS TO NIHILISTA, NOT TO YOU."),
   diamond: () => tprint("WHICH ONE? There are more of everyone than you'd think. Try: open diamond, or open rm_diamond"),
@@ -456,8 +514,8 @@ function runCmd(raw){
   fn ? fn(rest.join(" ")) : tprint("UNKNOWN COMMAND. TYPE 'help'.");
 }
 function initTerm(){
-  $("#termBtn").onclick = () => { $("#term").classList.toggle("show"); if($("#term").classList.contains("show")){ if(!termOut().innerHTML) tprint("CANON ARCHIVE TERMINAL\nWELCOME, "+esc((state.name||"VARIANT").toUpperCase())+". TYPE 'help'."); $("#termIn").focus(); } };
-  $("#termX").onclick = () => $("#term").classList.remove("show");
+  $("#termBtn").onclick = () => { $("#term").classList.toggle("show"); document.body.classList.toggle("term-open", $("#term").classList.contains("show")); if($("#term").classList.contains("show")){ if(!termOut().innerHTML) tprint("CANON ARCHIVE TERMINAL\nWELCOME, "+esc((state.name||"VARIANT").toUpperCase())+". TYPE 'help'."); $("#termIn").focus(); } };
+  $("#termX").onclick = () => { $("#term").classList.remove("show"); document.body.classList.remove("term-open"); };
   $("#termIn").addEventListener("keydown", e => { if(e.key==="Enter"){ runCmd(e.target.value); e.target.value=""; } });
   termOut().addEventListener("click", e => { const a=e.target.closest("[data-ref]"); if(a) openRef(a.dataset.ref); });
 }

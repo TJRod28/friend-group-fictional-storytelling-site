@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1008">
 <title>CANON · Central Archive of Nexus &amp; Omniversal Narratives</title>
 <meta name="description" content="Nothing lost. Nothing forgotten. The in-universe archive of the Injustice Megaverse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +40,7 @@
       <div><h1>CANON</h1><small>CENTRAL ARCHIVE OF NEXUS &amp; OMNIVERSAL NARRATIVES</small></div>
     </a>
     <div class="visitor" id="visitor"></div>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰ MENU</button>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -61,7 +63,23 @@
 <div id="modal"></div>
 <div id="toast"></div>
 
-<script src="data.js"></script>
+<!-- DATA: all lore lives in the data/ folder, one small file per topic -->
+<script src="data/core.js"></script>
+<script src="data/files-original.js"></script>
+<script src="data/files-rebirth.js"></script>
+<script src="data/files-legacy.js"></script>
+<script src="data/files-realm.js"></script>
+<script src="data/timeline.js"></script>
+<script src="data/incidents.js"></script>
+<script src="data/anomalies.js"></script>
+<script src="data/atlas.js"></script>
+<script src="data/bloodlines.js"></script>
+<script src="data/realm.js"></script>
+<script src="data/nihilista.js"></script>
+<script src="data/chronicle-1-injustice.js"></script>
+<script src="data/chronicle-2-rebirth.js"></script>
+<script src="data/chronicle-3-legacy.js"></script>
+<script src="data/chronicle-4-realm.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
