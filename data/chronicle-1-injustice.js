@@ -54,7 +54,7 @@ CHRONICLES.push({
         "With Steelbeak's help he reunited the splintered departments. In Andrias's throne room he took back the leadership and his powers, and Andrias exploded into dust. On Apollo Island Diamond found the Elemental Hierarchy, the Ice King, Fire King and Wind King, who felt strangely familiar. Bradford went missing and joined a secret organization called SHUSH. And Cloaked Shadow began to speak to select heroes and villains as if all of this had happened before."
       ], refs: ["vain","andrias","spider","diamond"] },
 
-    { t: "The Loop", era: "2019 · Phase 7",
+    { t: "The Loop", era: "2019 · Phase 5 · Seasons 17-19",
       body: [
         "Inspired by Steelbeak, who had coded personalities into the Hall of Armors, Diamond built more than forty sentient suits and a new personal AI to fill KEVIN's place: HONEY. He took on an apprentice-like bond with Ultima Knight, who was himself mentoring a prodigy named Cross. The Elemental Hierarchy began to suspect the Omniverse was trapped in a loop. Octane, a hero of enormous promise, was lost in an unstable time stream. Professor Henry quietly built evacuation ships and gathered the Gems.",
         "Diamond, the Bad Time Trio and the Elemental Hierarchy finally confronted Cloaked Shadow and his Dark Council. His defeat cracked the Core of the Omniverse. Henry used the Gems to teleport everyone into his ARKs, and Diamond stayed behind to seal the black hole. He couldn't stop it. It swallowed all of reality, including him.",
@@ -62,7 +62,7 @@ CHRONICLES.push({
         "Weeks later came the Axis Event: 98% of the memories it purged came back, and 2% were lost forever. Cloaked Shadow had saved every Initiative villain before the black hole, except Genocide, whom he hated. Reduced to a flower, Genocide manipulated the Chaos Agent into attacking the Omniverse, and Diamond crushed him into red-coded sludge that was sealed away. Meanwhile SHUSH was nudging the Mechanical Atomic Guild toward war, just as the Republic's cloning program reached completion."
       ], refs: ["cloaked","henry","honey","genocide"] },
 
-    { t: "Kingdom Come", era: "2020 · Phase 6 · The Clone War",
+    { t: "Kingdom Come", era: "2020 · Phase 6 · Seasons 20-24",
       body: [
         "Lockjaw gathered enough souls to break out of his springlock suit and became Nightmare, a being that feeds on fear. He plunged the Omniverse into endless night, trapping more than half its heroes in their own worst memories. Diamond killed him with a Sword of Light blessed by Saint Michael.",
         "In February the Atomic Guild declared war on the Republic with endless android hordes. When Initiative worlds were attacked, Senator Toriss presented the Grand Army of the Omniverse: clones and volunteers under Initiative generals. Fought across fractured time, the war lasted three months in Omniversal Standard Time, but the soldiers lived through three years of it. Commander Stone and Omega Squad answered directly to Diamond. Cross rose fast, and Toriss filled his head with doubt.",
@@ -70,7 +70,7 @@ CHRONICLES.push({
         "Through order Clean Slate the Initiative freed a quarter of the army and launched a rebellion. The White Knight disarmed Cross, and he and Disbelief William believed Cross could still be redeemed. Crystal, Dusk and Omega Squad helped Dipper end Bill Cipher. Afterwards Diamond removed the clones' inhibitor chips and gave every one of them a choice, then held a candlelight service for everyone lost to the Empire."
       ], refs: ["lockjaw","alastor","cross","stone"] },
 
-    { t: "The Z-Event", era: "2020 · Phase 7",
+    { t: "The Z-Event", era: "2020 · Phase 7 · Seasons 25-30",
       body: [
         "With the old Republic shattered, Anime Diamond formed a Union of Multiverses and crowned himself the first Emperor of the Anime Multiverse. Diamond attended as a gesture of goodwill. In the crowd, an aspiring scientist named Zorro promised his children a perfect world without war.",
         "From the ruins of the Dark Multiverse came Daisy Noire, a teenage girl who manipulated fear and hate and controlled souls, living or dead, with her scythe. The White Knight became her favorite puppet. The Initiative lured her and Genocide's soul puppets into the Dead Void to fight each other to a standstill, then freed every soul released in the battle, including the White Knight's. The three Diamonds hunted her down; Diamond tried to reason with her, and the White Knight landed the killing blow.",
@@ -78,7 +78,7 @@ CHRONICLES.push({
         "With the last of his power, Zorro created Venessa and gave her one order: \"You must kill Diamond.\" Diamond knocked her out and, uncharacteristically, wanted nothing to do with his clone daughter. He gave full custody to Anime Diamond, a choice that would haunt him. In the background, Genocide's sludge reforged itself into something deadlier."
       ], refs: ["daisy","zorro","venessa","whiteknight"] },
 
-    { t: "The Fall of Paradise City", era: "2021 · Phase 8 · Rise of the Devourer",
+    { t: "The Fall of Paradise City", era: "2021 · Phase 7 Contd · Rise of the Devourer and Seasons 25-30",
       body: [
         "Initiative members kept going missing. With Gadget Bandito's help, Diamond traced them to SHUSH and walked into a trap: a pocket dimension lined with metal that cancelled his powers, where Bradford showed him every captured friend waiting to be exterminated as a \"loose variable.\" HONEY rallied Diamond's suits and Crystal's to raid the dimension, and Cross took a real step toward redemption by shielding the defenseless. With his old Mark 53, Prodigal, Diamond ended SHUSH and Bradford.",
         "That April the search parties finally found the Matrix of Eternity on a broken planetary disc, just as The Devourer reached the edge of the Main Omniverse. Diamond sent his old team, The Protectors, to fly supplies to Paradise City on its opening day. The Destructicons had been listening. They brought in the Decepticons, killed The Protectors, flew the cargo ship into the city's defenses, and fell on the opening ceremony.",
@@ -86,7 +86,7 @@ CHRONICLES.push({
         "Restored by a vial of raw Omniversal Energy, Diamond felt the Matrix inside The Devourer and flew into its mouth. He overpowered Galvex, unlocked the Matrix's Heavenly Light, and the beast exploded from within."
       ], refs: ["bradford","devourer","roger","cross"] },
 
-    { t: "Evil Never Dies", era: "2021 · Phase 8 · Black Hat's Assault",
+    { t: "Evil Never Dies", era: "2021 · Phase 7 Contd · Black Hat's Assault and Seasons 25-30",
       body: [
         "In the Digiverse, Diamond received a nanotech suit from its Elders and destroyed Genocide for good. With his last words, Genocide warned of a darkness the Initiative could not defeat. Then Black Hat began his assault. He restored restless souls like Dr. Cornelius, sent Diamond's future children back in time, set the Bad Time Trio against the Demented Trio, and gathered every Initiative villain, past, present and future, under one banner. In their first fight, Black Hat knocked Diamond out of commission.",
         "The losses piled up. Anime Diamond poisoned Venessa's mind until her inner Zorro woke and tried to recreate the Z-Event, and both Diamonds had to kill her. A cult leader called the Gatekeeper took his own life and leaked doctored footage framing Diamond. A Time Department agent named Lucia killed Cosmos, a presumed-dead member who had been copying Cloaked Shadow's Loop to \"protect\" the Omniverse, as he warned: \"HE will see you all soon.\" Diamond's first girlfriend, Lauren, turned out to be working with Black Hat, because Diamond had failed to save her parents from the Destructicons in 2011, and she stole his powers.",
@@ -94,7 +94,7 @@ CHRONICLES.push({
         "The future was no longer written, and the people of the future faded away smiling. But Anime Diamond and Venessa came out of it jaded. Diamond won his court cases against Agent X, who never forgave him. And Professor Henry detected four more Omniverse Cores. The Main Omniverse was now connected to the Megaverse."
       ], refs: ["blackhat","genocide","venessa","beatrice"] },
 
-    { t: "The Megaverse Opens", era: "2022 · Phase 9",
+    { t: "The Megaverse Opens", era: "2022 · Phase 8 · Seasons 31-35",
       body: [
         "Diamond and Henry crossed into Omniverse 2 and met the Court of Elders, its own Initiative. In Omniverse 4, an entirely Anime Omniverse, Diamond's friendship with its defender Tanjiro Kamado slowly broke his old prejudice against anime worlds. He grew overconfident there, and Muzan scarred his neck in an alley with Black Hat's words.",
         "In July, Paradox, a twisted variant, dragged Diamond into the Omniverse of Chaos and followed him home. He took the Time Gem from The Spider Supreme, rewrote the Main Omniverse, and enslaved its heroes, including Diamond and Selena. A rebellion led by the reawakened Ice King found Octane in the time stream. Diamond killed Paradox in a frenzy over what he had done to Selena, and Octane used the Time Gem to undo the damage.",
@@ -102,7 +102,7 @@ CHRONICLES.push({
         "In November, Diamond's Nanotech Wars earned him a Megaversal upgrade: the Mark 100. In December, Venessa killed Anime Diamond and was crowned Empress of the Anime Multiverse. Many founding members retired, and Diamond created the New Young Injustice Department under Luz Noceda, with the Ice King and Octane as mentors. Tray, another sole survivor of a lost Omniverse, joined the family."
       ], refs: ["selena","paradox","ranfus","venessa","sage"] },
 
-    { t: "The Council Years", era: "2023 · Phase 9–10",
+    { t: "The Council Years", era: "2023 · Phase 9 · Seasons 36-40",
       body: [
         "Kaihaski overthrew Venessa with the help of The Ageless, and the GAO took her throne back. The shape-shifting Alternates spread panic, and Screech resurrected her brother, the Chaos Agent. Venessa found a secret sister, Delta, also made by Zorro. Slay, half human and half Alternate, led his people to safety and quietly fell in love with the Empress.",
         "Disbelief William and The Stupendous Diamond kidnapped Diamond to the Megaverse Council, whose leader, Omniverse 8 Diamond, called him the Megaverse's greatest threat and tried to seal him away. A rebellion freed him, and Omniverse 8 Diamond, preaching Canon Events and Absolute Points, attacked the Main Omniverse with his Vengeance Initiative. Diamond's Omniversal Defense Unit held, and Omniverse 8 Diamond went to the Citadel. While Diamond was away, an evil spirit possessed Luz, and the Young Injustice Civil War took Tristan and then Rescue.",
@@ -110,7 +110,7 @@ CHRONICLES.push({
         "In October the Council found The Researcher and The Seed. In November the Demonic Council struck the Megaverse Council and the Initiative at once. Black Hat, returned, took The Seed, and The Ageless erased the Dark Multiverse, the Digiverse, the Underverse, Apollo Island, Asteria, and more. Using the Time Gem, Octane's speed and her own Overwrite, Venessa built two mini-Omniverses to stabilize the Core. The Demonic Council used The Seed to erase five million Omniverses and break free in their Perfected Bodies."
       ], refs: ["venessa","slay","nullvoid","ageless","sage"] },
 
-    { t: "Holy Week", era: "Early 2024 · Phase 10",
+    { t: "Holy Week", era: "Early 2024 · Phase 10 · Seasons 41-45",
       body: [
         "In January Diamond and The Spider Supreme stopped Strange Fate's plan to erase Omniverses heavy with demons. The Mark 100 absorbed the blast of the device and came out 200% stronger. Then came the Omniverse That Never Sleeps, Lyric found alive as a vampire, and the long road to Douma's palace in Omniverse 4. Lyric died shielding Diamond. Douma tore the sky open with a corrupted Sword of Light, and Diamond killed him at sunrise. One anomaly slipped through the rift that night.",
         "Back home, Venessa faced Nightmare's Castle and came out with a connection to both the Light and the Dark. She declared herself Empress of the Main Omniverse, and a Z-variant's Overwrite backfired into new powers for her: Restore and Purify. Diamond, meanwhile, grew paranoid, plagued by visions of his parents and of being hunted.",
